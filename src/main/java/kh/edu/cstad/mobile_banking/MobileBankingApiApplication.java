@@ -3,12 +3,17 @@ package kh.edu.cstad.mobile_banking;
 import kh.edu.cstad.mobile_banking.domain.AccountType;
 import kh.edu.cstad.mobile_banking.domain.Customer;
 import kh.edu.cstad.mobile_banking.domain.KYC;
+import kh.edu.cstad.mobile_banking.domain.SegmentType;
 import kh.edu.cstad.mobile_banking.repository.AccountTypeRepository;
 import kh.edu.cstad.mobile_banking.repository.CustomerRepository;
+import kh.edu.cstad.mobile_banking.repository.SegmentTypeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @SpringBootApplication
 @RequiredArgsConstructor
@@ -16,6 +21,7 @@ public class MobileBankingApiApplication implements CommandLineRunner {
 
     private final CustomerRepository customerRepository;
     private final AccountTypeRepository accountTypeRepository;
+    private final SegmentTypeRepository segmentTypeRepository;
 
     @Override
     public void run(String... args) throws Exception {
@@ -47,8 +53,24 @@ public class MobileBankingApiApplication implements CommandLineRunner {
 //        customer.setRemark("ABC");
 //
 //        customerRepository.save(customer);
-    }
 
+        List<SegmentType> segmentTypes = List.of(
+                new SegmentType().builder()
+                        .segmentType("Gold")
+                        .overLimit(50000.0)
+                        .build(),
+                new SegmentType().builder()
+                        .segmentType("Silver")
+                        .overLimit(10000.0)
+                        .build(),
+                new SegmentType().builder()
+                        .segmentType("Regular")
+                        .overLimit(5000.0)
+                        .build()
+
+        );
+        segmentTypeRepository.saveAll(segmentTypes);
+    }
     public static void main(String[] args) {
         SpringApplication.run(MobileBankingApiApplication.class, args);
     }

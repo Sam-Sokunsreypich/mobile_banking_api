@@ -4,13 +4,12 @@ import kh.edu.cstad.mobile_banking.domain.Customer;
 import kh.edu.cstad.mobile_banking.dto.CreateCustomerRequest;
 import kh.edu.cstad.mobile_banking.dto.CustomerResponse;
 import kh.edu.cstad.mobile_banking.dto.UpdateCustomerRequest;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface CustomerMapper {
+
+
 
     //Partially update
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
@@ -22,6 +21,8 @@ public interface CustomerMapper {
     //parameter is source data
 
     CustomerResponse fromCustomer(Customer customer);
+
+    @Mapping(target = "segmentType", ignore = true)
     Customer toCustomer(CreateCustomerRequest create);
 
 }

@@ -18,6 +18,17 @@ public class CustomerController {
 
     private final CustomerService customerService;
 
+    @PutMapping("kycs/{nationalCardId}")
+    public void verifyKyc(@PathVariable("nationalCardId") String nationalCardId) {
+        customerService.verifyKycByNationalCardId(nationalCardId);
+    }
+
+
+    @PutMapping("/{phoneNumber}")
+    public void disableByPhoneNumber(@PathVariable String phoneNumber) {
+        customerService.disableByPhoneNumber(phoneNumber);
+    }
+
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{phoneNumber}")
     public void deleteByPhoneNumber(@PathVariable String phoneNumber) {

@@ -2,6 +2,7 @@ package kh.edu.cstad.mobile_banking.domain;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -42,4 +43,11 @@ public class Customer {
     @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL)
     @PrimaryKeyJoinColumn
     private KYC kyc;
+
+
+    @Column(nullable = false, unique = true)
+    private String nationalCardId;
+
+    @ManyToOne
+    private SegmentType segmentType;
 }

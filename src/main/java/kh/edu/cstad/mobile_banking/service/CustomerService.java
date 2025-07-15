@@ -8,6 +8,10 @@ import java.util.List;
 
 public interface CustomerService {
 
+    void verifyKycByNationalCardId(String nationalCardId);
+
+    void disableByPhoneNumber(String phoneNumber);
+
     void DeleteByPhoneNumber(String phoneNumber);
 
     CustomerResponse UpdateByPhoneNumber(String phoneNumber, UpdateCustomerRequest updateCustomerRequest);
