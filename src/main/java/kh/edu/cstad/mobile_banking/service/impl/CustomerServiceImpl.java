@@ -3,7 +3,7 @@ package kh.edu.cstad.mobile_banking.service.impl;
 import kh.edu.cstad.mobile_banking.domain.Customer;
 import kh.edu.cstad.mobile_banking.domain.CustomerSegment;
 import kh.edu.cstad.mobile_banking.domain.KYC;
-import kh.edu.cstad.mobile_banking.domain.SegmentType;
+//import kh.edu.cstad.mobile_banking.domain.SegmentType;
 import kh.edu.cstad.mobile_banking.dto.CreateCustomerRequest;
 import kh.edu.cstad.mobile_banking.dto.CustomerResponse;
 import kh.edu.cstad.mobile_banking.dto.UpdateCustomerRequest;
@@ -11,7 +11,7 @@ import kh.edu.cstad.mobile_banking.mapper.CustomerMapper;
 import kh.edu.cstad.mobile_banking.repository.CustomerRepository;
 import kh.edu.cstad.mobile_banking.repository.CustomerSegmentRepository;
 import kh.edu.cstad.mobile_banking.repository.KYCRepository;
-import kh.edu.cstad.mobile_banking.repository.SegmentTypeRepository;
+//import kh.edu.cstad.mobile_banking.repository.SegmentTypeRepository;
 import kh.edu.cstad.mobile_banking.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +30,7 @@ import java.util.List;
 public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepository customerRepository;
-    private final SegmentTypeRepository segmentTypeRepository;
+//    private final SegmentTypeRepository segmentTypeRepository;
     private final KYCRepository kycRepository;
     private final CustomerMapper customerMapper;
     private final CustomerSegmentRepository customerSegmentRepository;
@@ -38,12 +38,12 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public void verifyKycByNationalCardId(String nationalCardId) {
-        Customer customer = customerRepository.findCustomerByNationalCardId(nationalCardId)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Phone Number Not Found"));
-
-        KYC kyc = customer.getKyc();
-        kyc.setVerified(true);
-        customerRepository.save(customer);
+//        Customer customer = customerRepository.findCustomerByNationalCardId(nationalCardId)
+//                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Phone Number Not Found"));
+//
+//        KYC kyc = customer.getKyc();
+//        kyc.setIsVerified(true);
+//        customerRepository.save(customer);
     }
 
     @Transactional
@@ -78,44 +78,50 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public CustomerResponse createNew(CreateCustomerRequest createCustomerRequest) {
 
-        //validate email
-        if(customerRepository.existsByEmail(createCustomerRequest.email())) {
+        // validate email
+        if (customerRepository.existsByEmail(createCustomerRequest.email())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Customer already exists");
-        };
+                    "Email already exists!");
+        }
 
-        if(customerRepository.existsByPhoneNumber(createCustomerRequest.phoneNumber())) {
+        // Validate phone number
+        if (customerRepository.existsByPhoneNumber(createCustomerRequest.phoneNumber())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Phone number already exists");
-        };
+                    "Phone number already exists!");
+        }
 
-        SegmentType segmentType = segmentTypeRepository.findSegmentTypeBySegmentType(createCustomerRequest.segmentType())
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Segment Type not found"));
+        // Validation national card id
+        if (kycRepository.existsByNationalCardId(createCustomerRequest.nationalCardId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "National card ID already exists!");
+        }
 
+        // Validation customer segment
+        CustomerSegment customerSegment = customerSegmentRepository
+                .findBySegment(createCustomerRequest.customerSegment())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,
+                        "Customer segment not found!"));
 
-
-        KYC kyc =new KYC();
-        kyc.setVerified(false);
-
+        // Map data from DTO
         Customer customer = customerMapper.toCustomer(createCustomerRequest);
-        customer.setDeleted(false);
-        customer.setKyc(kyc);
-        customer.setSegmentType(segmentType);
-        customer.setAccountList(new ArrayList<>());
 
+        // Prepare KYC of customer
+        KYC kyc = new KYC();
+        kyc.setNationalCardId(createCustomerRequest.nationalCardId());
+        kyc.setIsVerified(false);
+        kyc.setIsDeleted(false);
         kyc.setCustomer(customer);
-        kycRepository.save(kyc);
 
-        CustomerSegment customerSegment = new CustomerSegment();
-        customerSegment.setCustomer(customer);
-        customerSegment.setSegmentType(segmentType);
-        customerSegmentRepository.save(customerSegment);
+        customer.setIsDeleted(false);
+        customer.setAccounts(new ArrayList<>());
+        customer.setCustomerSegment(customerSegment);
+        customer.setKyc(kyc);
 
         log.info("Customer before save: {}", customer.getId());
 
         customer = customerRepository.save(customer);
 
-        log.info("Customer after save: {}", customer.getId());
+        log.info("Customer before save: {}", customer.getId());
 
         return customerMapper.fromCustomer(customer);
     }

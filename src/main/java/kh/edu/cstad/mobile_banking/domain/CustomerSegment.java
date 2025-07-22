@@ -3,23 +3,30 @@ package kh.edu.cstad.mobile_banking.domain;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "CustomerSegment")
+@Table(name = "customer_segments")
 public class CustomerSegment {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int customerSegmentId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "segment_id")
-    private SegmentType segmentType;
+    @Column(nullable = false, unique = true, length = 100)
+    private String segment;
 
-    @ManyToOne
-    @JoinColumn(name = "cust_id")
-    private Customer customer;
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @OneToMany(mappedBy = "customerSegment", fetch = FetchType.EAGER)
+    private List<Customer> customers;
+
 }

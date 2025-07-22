@@ -2,8 +2,14 @@ package kh.edu.cstad.mobile_banking.dto;
 
 import kh.edu.cstad.mobile_banking.domain.AccountType;
 
+import java.math.BigDecimal;
+
 public record AccountResponse(
-        Double balance,
-        String currency
+        String actNo,
+        String actName,
+        String actCurrency,
+        BigDecimal balance,
+        String accountType,
+        Boolean isHide
 ) {
 }

@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,21 +19,21 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(nullable = false)
+    private BigDecimal amount;
 
-    @ManyToOne
-    @JoinColumn(name = "transaction_type_id" , nullable = false)
-    private TransactionType transactionType;
-
-    @ManyToOne
-    @JoinColumn(name = "sender_account_type_id", nullable = false)
-    private AccountType accountSenderType;
-
-    @ManyToOne
-    @JoinColumn(name = "receiver_account_type_id", nullable = false)
-    private AccountType accountReceiverType;
+    @Column(length = 50)
+    private String remark;
 
     @Column(nullable = false)
-    private Double amount;
+    private Boolean isDeleted;
 
-    private String remark;
+    @ManyToOne(optional = false)
+    private TransactionType transactionType;
+
+    @ManyToOne(optional = false)
+    private Account sender;
+
+    @ManyToOne(optional = false)
+    private Account receiver;
 }

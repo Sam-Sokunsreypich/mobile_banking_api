@@ -13,7 +13,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer> {
 
 
 
-    Optional<Customer> findCustomerByNationalCardId(String nationalCardId);
+//    Optional<Customer> findCustomerByNationalCardId(String nationalCardId);
 
 
     List<Customer> findByIsDeletedFalse();
@@ -41,4 +41,5 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer> {
     boolean existsByPhoneNumber(String phoneNumber);
 
     Optional<Customer> findByPhoneNumberAndIsDeletedFalse(String phoneNumber);
+
 }

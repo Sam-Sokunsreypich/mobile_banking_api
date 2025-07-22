@@ -45,6 +45,7 @@ public class CustomerController {
         return customerService.findAll();
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public CustomerResponse createNew (@Valid @RequestBody CreateCustomerRequest
                                         createCustomerRequest){

@@ -17,15 +17,12 @@ import java.util.List;
 public class AccountType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @Column(nullable = false)
-    private String accountType;
-
-//    @Column(nullable = false)
-//    private Double balance;
+    private String type;
 
     @OneToMany(mappedBy = "accountType")
     private List<Account> accounts;
+
 
 }
