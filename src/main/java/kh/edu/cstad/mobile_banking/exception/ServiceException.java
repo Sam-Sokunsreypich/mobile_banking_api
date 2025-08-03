@@ -22,3 +22,4 @@ public class ServiceException {
                 .body(error);
     }
 }
+

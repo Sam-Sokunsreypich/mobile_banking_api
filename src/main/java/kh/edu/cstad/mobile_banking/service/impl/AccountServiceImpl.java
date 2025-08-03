@@ -97,7 +97,9 @@ public class AccountServiceImpl implements AccountService {
     public List<AccountResponse> findAllAccounts() {
 
         List<Account> accounts = accountRepository.findAll();
-        List<AccountResponse> accountResponses = accounts.stream().map(account -> accountMapper.fromAccount(account))
+        List<AccountResponse> accountResponses = accounts
+                .stream()
+                .map(account -> accountMapper.fromAccount(account))
                 .toList();
         return accountResponses;
     }

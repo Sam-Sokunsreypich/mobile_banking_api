@@ -40,7 +40,7 @@ public class AccountController {
         accountService.deleteAccountByAccountNumber(accountNumber);
     }
 
-    @PatchMapping("{accountNumber}")
+    @PatchMapping("/{accountNumber}")
     AccountResponse updateAccountByAccountNumber(@PathVariable String accountNumber, @RequestBody UpdateAccountRequest updateAccountRequest){
         return  accountService.updateAccountByAccountNumber(accountNumber, updateAccountRequest);
     }
